@@ -2,9 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-/// <summary>
-/// A simple, robust CSV reader that handles quoted strings and standard line endings.
-/// </summary>
+
 public static class CSVReader
 {
     public static Dictionary<string, string> ReadTextData(string filename)
@@ -31,7 +29,7 @@ public static class CSVReader
                 if (columns.Count >= 2)
                 {
                     string id = columns[0].Trim();
-                    string text = columns[1]; // Value is already unquoted by ParseCSVColumns
+                    string text = columns[1]; 
                     data[id] = text;
                 }
             }
@@ -83,7 +81,7 @@ public static class CSVReader
             {
                 if (inQuotes && i + 1 < line.Length && line[i + 1] == '\"')
                 {
-                    current += '\"'; // Escaped quote
+                    current += '\"'; 
                     i++;
                 }
                 else

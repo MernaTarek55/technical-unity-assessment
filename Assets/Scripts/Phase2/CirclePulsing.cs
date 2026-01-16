@@ -1,11 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
 
-/// <summary>
-/// Handles the pulsing animation logic.
-/// Strictly focused on Animation (SRP).
-/// Can be reused on any object.
-/// </summary>
 public class CirclePulsing : MonoBehaviour
 {
     [Header("Animation Settings")]
@@ -14,7 +9,6 @@ public class CirclePulsing : MonoBehaviour
     
     void Start()
     {
-        // Start Pulsing Animation (Loop PingPong)
         Vector3 baseScale = transform.localScale;
         
         transform.DOScale(baseScale * pulseScaleMultiplier, pulseDuration)

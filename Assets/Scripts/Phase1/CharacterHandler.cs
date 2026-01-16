@@ -14,18 +14,13 @@ public class CharacterHandler : MonoBehaviour
     {
         if (containerBox == null) return;
 
-        // Position at bottom center of the container box
         Vector3[] corners = new Vector3[4];
         containerBox.GetWorldCorners(corners);
         
-        // Bottom center is average of corners[0] (bottom-left) and corners[3] (bottom-right)
         Vector3 bottomCenter = (corners[0] + corners[3]) * 0.5f;
         transform.position = bottomCenter + positionOffset;
 
-        // Scale logic: The task says characters must scale up and down along with their box
-        // without distortion to their model scale.
-        // We use the minimum of width and height to ensure they fit correctly.
-        float referenceSize = 200f; // Size at which scale is 1
+        float referenceSize = 200f; 
         float currentWidth = containerBox.rect.width;
         float currentHeight = containerBox.rect.height;
         float currentSize = Mathf.Min(currentWidth, currentHeight);

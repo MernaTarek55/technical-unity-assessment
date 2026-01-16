@@ -1,9 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-/// <summary>
-/// Manages the layout and focus of the boxes in Phase 1.
-/// </summary>
 public class BoxManager : MonoBehaviour
 {
     [Header("Box References")]
@@ -86,7 +83,6 @@ public class BoxManager : MonoBehaviour
             h1 = (focusedY == 1) ? largeSize : smallSize;
         }
 
-        // Positions are calculated relative to the top-left grid offset
         PositionBox(redBox, w0, h0, 0, 0, w0, h0);
         PositionBox(greenBox, w1, h0, 1, 0, w0, h0);
         PositionBox(blueBox, w0, h1, 0, 1, w0, h0);
@@ -97,10 +93,8 @@ public class BoxManager : MonoBehaviour
     {
         if (box == null) return;
 
-        // X position: Offset + combined width of previous columns + half of current width
         float posX = gridOffset.x + (gridX == 0 ? 0 : w0) + width / 2f;
         
-        // Y position: Offset - combined height of previous rows - half of current height
         float posY = gridOffset.y - (gridY == 0 ? 0 : h0) - height / 2f;
 
         box.SetTarget(new Vector2(width, height), new Vector2(posX, posY));

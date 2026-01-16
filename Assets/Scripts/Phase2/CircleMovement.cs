@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Handles the bouncing movement logic within screen boundaries.
-/// Strictly focused on Physics/Movement (SRP).
-/// </summary>
 public class CircleMovement : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -19,7 +15,6 @@ public class CircleMovement : MonoBehaviour
         // Randomize direction to be different every time
         direction = Random.insideUnitCircle.normalized;
         
-        // Ensure it's not too slow on any axis (avoid stuck horizontal/vertical movement)
         if (Mathf.Abs(direction.x) < 0.3f) direction.x += 0.5f * Mathf.Sign(direction.x);
         if (Mathf.Abs(direction.y) < 0.3f) direction.y += 0.5f * Mathf.Sign(direction.y);
         direction.Normalize();
@@ -27,10 +22,8 @@ public class CircleMovement : MonoBehaviour
 
     void Update()
     {
-        // 1. Movement
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
         
-        // 2. Boundary Check
         CheckBoundaries();
     }
 
@@ -38,7 +31,6 @@ public class CircleMovement : MonoBehaviour
     {
         if (cam == null) return;
 
-        // Dynamic radius based on current scale (allows external scripts to change scale)
         radius = transform.localScale.x * 0.5f;
 
         Vector3 pos = transform.position;
