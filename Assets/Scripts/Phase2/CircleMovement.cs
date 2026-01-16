@@ -16,13 +16,13 @@ public class CircleMovement : MonoBehaviour
     void Start()
     {
         cam = Camera.main;
-        // Randomize direction: (X,Y) both random between -1 and 1, then normalized
+        // Randomize direction to be different every time
         direction = Random.insideUnitCircle.normalized;
         
-        // Ensure it's not moving too slowly in any axis (optional polish)
-        if (Mathf.Abs(direction.x) < 0.3f) direction.x = Mathf.Sign(direction.x) * 0.3f;
-        if (Mathf.Abs(direction.y) < 0.3f) direction.y = Mathf.Sign(direction.y) * 0.3f;
-        direction = direction.normalized;
+        // Ensure it's not too slow on any axis (avoid stuck horizontal/vertical movement)
+        if (Mathf.Abs(direction.x) < 0.3f) direction.x += 0.5f * Mathf.Sign(direction.x);
+        if (Mathf.Abs(direction.y) < 0.3f) direction.y += 0.5f * Mathf.Sign(direction.y);
+        direction.Normalize();
     }
 
     void Update()
