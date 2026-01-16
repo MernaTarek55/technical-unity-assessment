@@ -1,10 +1,18 @@
 using UnityEngine;
+using DG.Tweening;
 
+/// <summary>
+/// Manages the bouncing movement and pulsing animation of the circle in Phase 2.
+/// Uses DOTween for clean animation code.
+/// </summary>
 public class BouncingCircle : MonoBehaviour
 {
+    [Header("Movement Settings")]
     [SerializeField] private float speed = 5f; 
-    [SerializeField] private float pulseSpeed = 2f;
-    [SerializeField] private float pulseAmount = 0.2f;
+    
+    [Header("Animation Settings")]
+    [SerializeField] private float pulseDuration = 0.5f;
+    [SerializeField] private float pulseScaleMultiplier = 1.2f; // Scale up by 20%
     
     private Vector2 direction;
     private Camera cam;
@@ -16,6 +24,11 @@ public class BouncingCircle : MonoBehaviour
         cam = Camera.main;
         direction = new Vector2(1f, 1f).normalized;
         baseScale = transform.localScale;
+
+        // Start Pulsing Animation (Loop PingPong)
+        transform.DOScale(baseScale * pulseScaleMultiplier, pulseDuration)
+            .SetEase(Ease.InOutSine)
+            .SetLoops(-1, LoopType.Yoyo);
     }
 
     void Update()
@@ -23,11 +36,7 @@ public class BouncingCircle : MonoBehaviour
         // 1. Movement
         transform.position += (Vector3)(direction * speed * Time.deltaTime);
         
-        // 2. Pulsing Animation
-        float pulse = 1f + Mathf.Sin(Time.time * pulseSpeed) * pulseAmount;
-        transform.localScale = baseScale * pulse;
-
-        // 3. Boundary Check (with dynamic radius)
+        // 2. Boundary Check (with dynamic radius)
         CheckBoundaries();
     }
 
@@ -35,10 +44,7 @@ public class BouncingCircle : MonoBehaviour
     {
         if (cam == null) return;
 
-        // Dynamic radius based on current scale (assuming uniform scale)
-        // We use the initial radius of the sprite (0.5 world units for a 1-unit sprite) 
-        // multiplied by the current scale.
-        // Assuming the scale is set in the inspector to represent the visual size.
+        // Dynamic radius based on current scale
         radius = transform.localScale.x * 0.5f;
 
         Vector3 pos = transform.position;
