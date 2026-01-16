@@ -167,6 +167,10 @@ MonoBehaviour:
   greenBox: {fileID: 438784589}
   blueBox: {fileID: 1700643505}
   yellowBox: {fileID: 513119873}
+  smallSize: 100
+  largeSize: 300
+  defaultSize: 200
+  gridOffset: {x: -200, y: 200}
 --- !u!1 &297785301 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4062256201045594975, guid: 8e61f19c1e8c0bb498ea1057d98c7ddb, type: 3}
@@ -1367,6 +1371,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8732027829098026507, guid: 859a691e36aef5645abea76e6185861a, type: 3}
+      propertyPath: boxType
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1495,6 +1503,10 @@ PrefabInstance:
     - target: {fileID: 8331330368154930874, guid: f643610765cc387429ab6c45f205e9a9, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8675697403000353325, guid: f643610765cc387429ab6c45f205e9a9, type: 3}
+      propertyPath: boxType
+      value: 2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1628,6 +1640,10 @@ PrefabInstance:
     - target: {fileID: 2354369033577041123, guid: 962d61a590c26634fb4d963f5613f656, type: 3}
       propertyPath: m_ConstrainProportionsScale
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158227639408050069, guid: 962d61a590c26634fb4d963f5613f656, type: 3}
+      propertyPath: boxType
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7685703854714915457, guid: 962d61a590c26634fb4d963f5613f656, type: 3}
       propertyPath: m_Type
